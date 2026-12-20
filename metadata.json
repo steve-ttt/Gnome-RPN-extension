@@ -1,0 +1,9 @@
+{
+  "name": "RPN Scientific",
+  "description": "A scientific RPN calculator in the top panel, styled after a classic bench calculator.",
+  "uuid": "rpn-scientific@stephen.dev",
+  "version-name": "1.1.2",
+  "shell-version": [
+    "51"
+  ]
+}

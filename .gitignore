@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.flatpak/
+.eslintcache
+*.log
+*.zip
+*.shell-extension.zip
+.DS_Store
+.idea/
+.vscode/

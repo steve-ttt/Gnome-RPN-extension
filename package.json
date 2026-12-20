@@ -1,0 +1,26 @@
+{
+  "name": "rpn-scientific",
+  "version": "1.1.2",
+  "description": "A scientific RPN calculator for the GNOME Shell top panel",
+  "type": "module",
+  "main": "extension.js",
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint . --max-warnings=0",
+    "check": "npm run lint && npm test",
+    "install-extension": "./scripts/install.sh"
+  },
+  "keywords": [
+    "gnome-shell",
+    "gnome-extension",
+    "rpn",
+    "calculator"
+  ],
+  "author": "Stephen",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "globals": "^17.15.0"
+  }
+}
