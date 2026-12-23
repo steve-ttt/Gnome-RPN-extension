@@ -14,10 +14,12 @@ jobs:
   analyze:
     name: Analyze (javascript)
     runs-on: ubuntu-latest
-    permissions:
-      security-events: write
-      actions: read
-      contents: read
+    # Only runs on GitHub: the analyze step uploads SARIF to GitHub code
+    # scanning, which Forgejo does not provide. Gating on server_url also
+    # avoids Forgejo's warning about the unsupported `permissions` field
+    # (removed here; GitHub repo is configured with read-write workflow
+    # permissions instead).
+    if: github.server_url == 'https://github.com'
 
     steps:
       - name: Checkout
