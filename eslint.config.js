@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Stephen
+// SPDX-License-Identifier: GPL-3.0-or-later
 import js from '@eslint/js';
 import globals from 'globals';
 
