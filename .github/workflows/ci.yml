@@ -12,6 +12,9 @@ jobs:
   check:
     name: Lint and test
     runs-on: ubuntu-latest
+    # Only runs on GitHub; the Forgejo mirror has no runner registered, so
+    # jobs would sit in "waiting" forever. Skipped cleanly instead.
+    if: github.server_url == 'https://github.com'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
