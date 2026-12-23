@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import js from '@eslint/js';
 import globals from 'globals';
+import noUnsanitized from 'eslint-plugin-no-unsanitized';
+import security from 'eslint-plugin-security';
 
 export default [
     {
@@ -12,6 +14,8 @@ export default [
         ],
     },
     js.configs.recommended,
+    security.configs.recommended,
+    noUnsanitized.configs.recommended,
     {
         files: ['**/*.js'],
         languageOptions: {
@@ -64,6 +68,21 @@ export default [
                 'asyncArrow': 'always',
             }],
             'yoda': 'error',
+        },
+    },
+    {
+        // Dynamic-key lookups here are internal dispatch tables (keypad maps,
+        // engine operations), never user-controlled data reaching a dangerous
+        // sink. detect-object-injection false-positives on this pattern.
+        rules: {
+            'security/detect-object-injection': 'off',
+        },
+    },
+    {
+        files: ['tests/**/*.js'],
+        rules: {
+            // Tests read our own repo files via fileURLToPath(import.meta.url).
+            'security/detect-non-literal-fs-filename': 'off',
         },
     },
 ];
